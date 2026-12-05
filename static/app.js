@@ -100,7 +100,7 @@ async function analyze(payload) {
   if (browserMode()) {
     const offline = window.RukoRules.analyze(payload.text || "");
     let ai = null;
-    if (window.RukoAI) {
+    if (window.RukoAI && navigator.onLine !== false) {
       try {
         ai = await window.RukoAI.analyze(payload);
       } catch (err) {
@@ -575,6 +575,50 @@ async function showStatus() {
   }
 }
 
+/* ---------- Installable app (PWA) ---------- */
+
+function setupApp() {
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").catch((err) => console.warn("Ruko: offline mode unavailable.", err));
+    });
+  }
+
+  // App shortcuts open a tab directly: /?tab=call
+  const tab = new URLSearchParams(location.search).get("tab");
+  if (tab && $(`tab-${tab}`)) selectTab($(`tab-${tab}`));
+
+  const button = $("cta-install");
+  const installed = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  if (!button || installed) return;
+
+  let prompt = null;
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    prompt = event;
+    button.hidden = false;
+  });
+  window.addEventListener("appinstalled", () => {
+    button.hidden = true;
+    prompt = null;
+  });
+
+  // iPhone and iPad have no install prompt: show how to add Ruko to the Home Screen.
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if (ios) button.hidden = false;
+
+  button.addEventListener("click", async () => {
+    if (prompt) {
+      prompt.prompt();
+      await prompt.userChoice.catch(() => null);
+      prompt = null;
+      button.hidden = true;
+    } else {
+      alert("To install Ruko: tap the Share button, then \"Add to Home Screen\".");
+    }
+  });
+}
+
 renderScamCards();
 setupTabs();
 setupHero();
@@ -583,3 +627,4 @@ setupCall();
 setupContact();
 setupReveal();
 showStatus();
+setupApp();

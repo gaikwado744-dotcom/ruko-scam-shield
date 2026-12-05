@@ -385,3 +385,14 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brand); outline
   .bubble, .flags li, .steps li { opacity: 1; }
   .tick { stroke-dashoffset: 0; }
 }
+
+/* Install the app (PWA) */
+.install-btn {
+  font: inherit; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: .4rem;
+  border-radius: var(--radius); padding: .8rem 1.4rem;
+  background: linear-gradient(135deg, #059669, #047857); color: #fff; border: 0;
+  box-shadow: 0 6px 18px rgba(5,150,105,.28);
+  animation: rise .6s ease-out both;
+}
+.install-btn:hover { filter: brightness(1.06); }
+.install-btn[hidden] { display: none; }
