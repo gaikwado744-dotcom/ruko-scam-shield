@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruko: stop the scam before you pay</title>
+  <meta name="description" content="Ruko checks messages, screenshots and live calls for scams, and tells you what to do in plain English.">
+  <meta name="theme-color" content="#0f1a2b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">✋</span>
+      <div>
+        <h1>Ruko</h1>
+        <p class="tagline">Stop. Check. Then act.</p>
+      </div>
+    </div>
+    <span id="status" class="status" role="status">Checking…</span>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="What do you need?">
+    <button role="tab" id="tab-check" aria-controls="panel-check" aria-selected="true">📩 Check a message</button>
+    <button role="tab" id="tab-call" aria-controls="panel-call" aria-selected="false" tabindex="-1">📞 I'm on a call</button>
+    <button role="tab" id="tab-help" aria-controls="panel-help" aria-selected="false" tabindex="-1">🆘 Get help</button>
+  </nav>
+
+  <main id="main">
+    <!-- Check a message -->
+    <section id="panel-check" role="tabpanel" aria-labelledby="tab-check">
+      <h2>Got a strange message or call?</h2>
+      <p class="lead">Paste the message, or write what the caller said. Ruko will tell you if it's a scam.</p>
+
+      <form id="check-form" novalidate>
+        <label for="message" class="sr-only">Message or what the caller said</label>
+        <textarea id="message" rows="6" maxlength="6000"
+          placeholder="Example: Your SBI KYC has expired. Your account will be blocked today. Update now: sbi-kyc.xyz"></textarea>
+
+        <div class="row">
+          <label class="file-btn">
+            <input id="screenshot" type="file" accept="image/png,image/jpeg,image/webp">
+            📷 Add a screenshot
+          </label>
+          <span id="file-name" class="muted"></span>
+          <button type="button" id="clear-image" class="link hidden">Remove</button>
+        </div>
+        <img id="preview" class="preview hidden" alt="Screenshot you added">
+
+        <button type="submit" id="check-btn" class="primary big">Check it</button>
+      </form>
+
+      <div class="samples">
+        <span class="muted">Try an example:</span>
+        <button type="button" class="chip" data-sample="arrest">Police video call</button>
+        <button type="button" class="chip" data-sample="kyc">Bank KYC SMS</button>
+        <button type="button" class="chip" data-sample="job">Job offer</button>
+        <button type="button" class="chip" data-sample="relative">Relative in trouble</button>
+        <button type="button" class="chip" data-sample="safe">Real bank OTP</button>
+      </div>
+
+      <div id="check-result" aria-live="polite"></div>
+    </section>
+
+    <!-- Live call guard -->
+    <section id="panel-call" role="tabpanel" aria-labelledby="tab-call" hidden>
+      <h2>Ruko listens to the call with you</h2>
+      <p class="lead">Put the call on <strong>speaker</strong> and press Start. If it sounds like a scam, Ruko warns you loudly.</p>
+
+      <div class="row">
+        <button type="button" id="listen-btn" class="primary big">🎙️ Start listening</button>
+        <button type="button" id="demo-btn" class="secondary">▶ Play a demo scam call</button>
+      </div>
+      <p id="mic-note" class="muted hidden">Your browser can't listen. Use Chrome, or type what the caller says below.</p>
+
+      <div class="meter" aria-label="Scam risk">
+        <div class="meter-label"><span>Scam risk</span><strong id="meter-text">Not started</strong></div>
+        <div class="meter-track"><div id="meter-fill" class="meter-fill"></div></div>
+      </div>
+
+      <label for="transcript" class="label">What the caller is saying</label>
+      <textarea id="transcript" rows="6" placeholder="The words from the call appear here. You can also type them."></textarea>
+
+      <div id="call-result" aria-live="polite"></div>
+    </section>
+
+    <!-- Help -->
+    <section id="panel-help" role="tabpanel" aria-labelledby="tab-help" hidden>
+      <h2>Your trusted person</h2>
+      <p class="lead">Ruko shows a big button to call them when something looks wrong. Saved only on this phone.</p>
+      <form id="contact-form" class="contact">
+        <label>Name <input id="contact-name" autocomplete="off" maxlength="40" placeholder="e.g. Rahul (son)"></label>
+        <label>Phone <input id="contact-phone" type="tel" inputmode="tel" maxlength="16" placeholder="e.g. 98xxxxxx10"></label>
+        <button type="submit" class="primary">Save</button>
+        <span id="contact-saved" class="muted" role="status"></span>
+      </form>
+
+      <h2>Golden rules</h2>
+      <ul class="rules">
+        <li><strong>Police never arrest anyone on a video call.</strong> "Digital arrest" is always a scam.</li>
+        <li><strong>Never share an OTP, PIN or CVV.</strong> Not with the bank, police or family on the phone.</li>
+        <li><strong>You never need a PIN or QR scan to receive money.</strong></li>
+        <li><strong>No real job asks you to pay a fee.</strong></li>
+        <li><strong>A relative in trouble from a new number?</strong> Hang up and call their usual number.</li>
+        <li><strong>Anyone asking you to keep it secret is a scammer.</strong> Tell your family.</li>
+      </ul>
+
+      <div class="help-actions">
+        <a class="primary big danger" href="tel:1930">📞 Call 1930 (Cyber Crime Helpline)</a>
+        <a class="secondary big" href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">Report at cybercrime.gov.in</a>
+        <a class="secondary big" href="https://sancharsaathi.gov.in/sfc/" target="_blank" rel="noopener noreferrer">Report a scam call or SMS (Chakshu)</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-screen alarm used during calls -->
+  <div id="alarm" class="alarm hidden" role="alertdialog" aria-modal="true" aria-labelledby="alarm-title" aria-describedby="alarm-why">
+    <div class="alarm-box">
+      <p class="alarm-icon" aria-hidden="true">⛔</p>
+      <h2 id="alarm-title">HANG UP NOW</h2>
+      <p id="alarm-why" class="alarm-why"></p>
+      <p class="alarm-say">Say: <strong id="alarm-say"></strong></p>
+      <div class="alarm-actions" id="alarm-actions"></div>
+      <button type="button" id="alarm-close" class="link light">I have hung up / I'm safe</button>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <p>Ruko does not save your messages or calls. Each check is analysed and discarded.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
