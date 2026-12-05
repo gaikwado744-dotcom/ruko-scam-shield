@@ -67,7 +67,7 @@ message / screenshot / live transcript
 - Vanilla HTML/CSS/JS front end with no build step. Speech recognition uses the browser's Web Speech API (`en-IN`)
 - Security: strict Content-Security-Policy, no `innerHTML` (all rendering via `textContent`), request size limits,
   per-IP rate limiting, image type allow-list, API key kept server-side, **no message content is logged or stored**
-- Deploys as a ~50 MB container to **Google Cloud Run**
+- Hosted on **Firebase Hosting** with **Firebase AI Logic** for Gemini; can also run as a ~50 MB container on **Google Cloud Run**
 
 ## Run locally
 
@@ -82,7 +82,24 @@ Tests:
 python3 -m unittest discover -s tests -v
 ```
 
-## Deploy to Cloud Run
+## Deploy to Firebase Hosting (free Spark plan, live demo)
+
+The browser build needs no server. Rules run in the page (`static/rules.js`, generated from
+`heuristics.py` by `tools/build_rules_js.py`), and Gemini is called through
+**Firebase AI Logic** (`static/ai.js`), so no Gemini key is ever shipped to the browser.
+
+1. In the Firebase console, create a project, enable **AI Logic → Gemini Developer API**, and register a web app.
+2. Paste the web app's `firebaseConfig` into `static/firebase-config.js`.
+3. Deploy:
+
+```bash
+firebase login
+firebase deploy --only hosting --project <your-project-id>
+```
+
+If you change the rules or prompt, run `python3 tools/build_rules_js.py` first.
+
+## Deploy to Cloud Run (Python server alternative)
 
 ```bash
 gcloud run deploy ruko --source . --region asia-south1 --allow-unauthenticated \

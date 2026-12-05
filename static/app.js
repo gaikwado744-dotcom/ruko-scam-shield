@@ -87,7 +87,30 @@ function cleanPhone(phone) {
   return String(phone || "").replace(/[^\d+]/g, "").slice(0, 16);
 }
 
+/* Two ways to run:
+   - Browser mode (Firebase Hosting): rules run here and Gemini is called through
+     Firebase AI Logic (static/ai.js). Used when firebase-config.js is filled in.
+   - Server mode: the Python server does both (POST /api/analyze). */
+const browserMode = () => {
+  const key = window.RUKO_FIREBASE?.config?.apiKey;
+  return typeof key === "string" && key.length > 10 && !key.startsWith("REPLACE");
+};
+
 async function analyze(payload) {
+  if (browserMode()) {
+    const offline = window.RukoRules.analyze(payload.text || "");
+    let ai = null;
+    if (window.RukoAI) {
+      try {
+        ai = await window.RukoAI.analyze(payload);
+      } catch (err) {
+        console.warn("Ruko: AI unavailable, using offline rules.", err);
+      }
+    }
+    const result = window.RukoRules.merge(ai, offline);
+    if (payload.image && !ai) result.note = "Screenshots need the AI, which is offline. Please paste the text instead.";
+    return result;
+  }
   const response = await fetch("/api/analyze", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -533,6 +556,15 @@ function setupContact() {
 
 async function showStatus() {
   const status = $("status");
+  const set = (on) => {
+    status.textContent = on ? "AI protection on" : "Offline protection";
+    status.className = `status ${on ? "on" : "off"}`;
+  };
+  if (browserMode()) {
+    set(Boolean(window.RukoAI));
+    window.addEventListener("ruko-ai-ready", () => set(true));
+    return;
+  }
   try {
     const health = await (await fetch("/api/health")).json();
     status.textContent = health.ai ? "AI protection on" : "Offline protection";
