@@ -219,3 +219,169 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brand); outline
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ============ Hero ============ */
+.hero {
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 1rem;
+  max-width: 980px; margin: 0 auto; padding: 2rem clamp(1rem, 4vw, 2rem) 1rem;
+}
+.hero-text { position: relative; z-index: 1; animation: rise .7s ease-out both; }
+.eyebrow {
+  display: inline-block; margin: 0 0 .6rem; padding: .25rem .75rem; border-radius: 999px;
+  background: var(--brand-soft); color: var(--brand); font-weight: 700; font-size: .8rem; letter-spacing: .03em;
+}
+.hero h2 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); line-height: 1.15; margin: 0 0 .7rem; }
+.hl {
+  background: linear-gradient(90deg, var(--brand), #0ea5e9, var(--brand));
+  background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shine 6s linear infinite;
+}
+.hero-lead { color: var(--ink-soft); font-size: 1.05rem; margin: 0 0 1.2rem; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: .7rem; }
+.hero-art { position: relative; z-index: 1; width: 100%; max-width: 380px; justify-self: center; animation: rise .8s .15s ease-out both; }
+.art-t1 { font: 700 11.5px system-ui, sans-serif; fill: #0f1f3d; }
+.art-t2 { font: 500 9.5px system-ui, sans-serif; fill: #4a5a75; }
+.art-b { font: 700 12px system-ui, sans-serif; fill: #b42318; }
+
+.blob { position: absolute; border-radius: 50%; filter: blur(50px); opacity: .55; z-index: 0; }
+.blob-1 { width: 320px; height: 320px; background: #bfdbfe; top: -80px; right: 10%; animation: drift 14s ease-in-out infinite; }
+.blob-2 { width: 260px; height: 260px; background: #c7f0e3; bottom: -120px; left: -60px; animation: drift 18s ease-in-out infinite reverse; }
+
+/* SVG motion */
+.hero-art g, .hero-art circle, .hero-art path { transform-box: fill-box; transform-origin: center; }
+.float { animation: float 5s ease-in-out infinite; }
+.orbit { transform-origin: 170px 148px !important; transform-box: view-box !important; animation: spin 40s linear infinite; }
+.ringing { animation: ring 1.6s ease-out infinite; }
+.decline { animation: nudge 1.6s ease-in-out infinite; }
+.bubble { opacity: 0; animation: bubble 6s ease-in-out infinite; }
+.b2 { animation-delay: 1s; }
+.b3 { animation-delay: 2s; }
+.pulse { opacity: 0; animation: pulse-ring 2.4s ease-out infinite; }
+.p2 { animation-delay: 1.2s; }
+.shield-art { animation: pop-in .6s 1s cubic-bezier(.3,1.6,.5,1) both; }
+.tick { stroke-dasharray: 50; stroke-dashoffset: 50; animation: draw .6s 1.5s ease-out forwards; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes shine { to { background-position: 200% center; } }
+@keyframes drift { 50% { transform: translate(40px, 30px) scale(1.1); } }
+@keyframes float { 50% { transform: translateY(-8px) rotate(-1deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes ring { from { transform: scale(1); opacity: .9; } to { transform: scale(1.6); opacity: 0; } }
+@keyframes nudge { 0%, 100% { transform: none; } 20% { transform: rotate(-12deg); } 40% { transform: rotate(10deg); } }
+@keyframes bubble {
+  0% { opacity: 0; transform: translateY(10px) scale(.8); }
+  10%, 55% { opacity: 1; transform: none; }
+  70% { opacity: 0; transform: translateX(30px) scale(.6); }
+  100% { opacity: 0; }
+}
+@keyframes pulse-ring { from { transform: scale(.9); opacity: .35; } to { transform: scale(1.9); opacity: 0; } }
+@keyframes pop-in { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* ============ Micro-interactions ============ */
+.primary, .secondary, .file-btn, .chip, .tabs button {
+  transition: transform .15s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+}
+.primary:hover, .secondary:hover, .file-btn:hover, .chip:hover { transform: translateY(-2px); }
+.primary:active, .secondary:active, .file-btn:active, .chip:active, .tabs button:active { transform: scale(.97); }
+[role="tabpanel"]:not([hidden]) { animation: rise .35s ease-out; }
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ============ Scam flip cards ============ */
+.scam-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: .8rem; margin: 1rem 0; }
+.scam-card { perspective: 900px; min-height: 236px; }
+.scam-card-inner {
+  position: relative; width: 100%; height: 100%; min-height: 236px;
+  transition: transform .6s cubic-bezier(.4,.2,.2,1); transform-style: preserve-3d;
+}
+.scam-card.flipped .scam-card-inner { transform: rotateY(180deg); }
+.card-face {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border-radius: var(--radius); padding: 1rem; display: flex; flex-direction: column; gap: .4rem;
+  border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.card-front {
+  background: var(--card); font: inherit; color: var(--ink); text-align: left; cursor: pointer;
+  align-items: flex-start; justify-content: space-between;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.card-front:hover { box-shadow: 0 10px 28px rgba(29,78,216,.16); }
+.card-icon {
+  font-size: 2rem; width: 3.2rem; height: 3.2rem; border-radius: 14px; display: grid; place-items: center;
+  background: var(--brand-soft); transition: transform .3s ease;
+}
+.card-front:hover .card-icon { transform: rotate(-8deg) scale(1.08); }
+.card-title { font-weight: 700; font-size: 1.05rem; }
+.card-hint { font-size: .8rem; color: var(--brand); font-weight: 600; }
+.card-back { background: linear-gradient(160deg, var(--brand-dark), var(--brand)); color: #fff; transform: rotateY(180deg); }
+.card-back p { margin: 0; font-size: .86rem; line-height: 1.4; }
+.card-back .sign { font-weight: 700; color: #bfdbfe; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
+.card-back .row { margin: auto 0 0; gap: .4rem; }
+.card-back .try { background: #fff; color: var(--brand-dark); border: 0; border-radius: 12px; padding: .5rem .9rem; font: inherit; font-weight: 700; font-size: .85rem; cursor: pointer; }
+.card-back .flip-back { color: #fff; font-size: .85rem; }
+
+/* ============ How it works ============ */
+.how { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; counter-reset: step; }
+.how li {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem;
+  box-shadow: var(--shadow); display: flex; flex-direction: column; gap: .3rem; position: relative;
+}
+.how li:nth-child(2) { transition-delay: .12s; }
+.how li:nth-child(3) { transition-delay: .24s; }
+.how li::after {
+  counter-increment: step; content: counter(step); position: absolute; top: .8rem; right: 1rem;
+  font-weight: 800; font-size: 1.6rem; color: var(--brand-soft);
+}
+.how-icon { font-size: 1.8rem; animation: bob 3s ease-in-out infinite; display: inline-block; width: fit-content; }
+.how li:nth-child(2) .how-icon { animation-delay: .5s; }
+.how li:nth-child(3) .how-icon { animation-delay: 1s; }
+.how span:last-child { color: var(--ink-soft); font-size: .92rem; }
+@keyframes bob { 50% { transform: translateY(-5px); } }
+
+/* ============ Scanning loader ============ */
+.scanning {
+  margin-top: 1.2rem; background: var(--card); border: 2px solid var(--line); border-radius: var(--radius);
+  padding: 1.4rem; display: flex; align-items: center; gap: 1.1rem; box-shadow: var(--shadow);
+}
+.scan-shield { position: relative; width: 62px; height: 70px; flex: none; overflow: hidden; }
+.scan-shield svg { width: 100%; height: 100%; }
+.scan-line {
+  position: absolute; left: 0; right: 0; height: 4px; border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #38bdf8, transparent);
+  box-shadow: 0 0 12px #38bdf8; animation: scan 1.2s ease-in-out infinite alternate;
+}
+@keyframes scan { from { top: 6%; } to { top: 88%; } }
+.scan-text { font-weight: 700; margin: 0; }
+.scan-sub { margin: .2rem 0 0; color: var(--ink-soft); font-size: .9rem; min-height: 1.4em; }
+.dots::after { content: ""; animation: dots 1.2s steps(4) infinite; }
+@keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+
+/* ============ Result motion ============ */
+.verdict-icon { animation: stamp .5s cubic-bezier(.3,1.7,.5,1) both; }
+.scam .verdict-icon { animation: stamp .5s cubic-bezier(.3,1.7,.5,1) both, shake .5s .5s ease-in-out 2; }
+.flags li, .steps li { opacity: 0; animation: slide-in .45s ease-out forwards; }
+.safe .verdict { position: relative; overflow: hidden; }
+.safe .verdict::after {
+  content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.7) 50%, transparent 70%);
+  transform: translateX(-100%); animation: sweep 1.2s .3s ease-out;
+}
+@keyframes stamp { from { transform: scale(2.2) rotate(-15deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes shake { 25% { transform: rotate(-10deg); } 75% { transform: rotate(10deg); } }
+@keyframes slide-in { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+@keyframes sweep { to { transform: translateX(100%); } }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; text-align: left; padding-top: 1.4rem; }
+  .hero-art { max-width: 300px; order: -1; }
+  .how { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+  .bubble, .flags li, .steps li { opacity: 1; }
+  .tick { stroke-dashoffset: 0; }
+}

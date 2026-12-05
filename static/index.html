@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ruko: stop the scam before you pay</title>
   <meta name="description" content="Ruko checks messages, screenshots and live calls for scams, and tells you what to do in plain English.">
-  <meta name="theme-color" content="#0f1a2b">
+  <meta name="theme-color" content="#1e3a8a">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -29,9 +29,77 @@
 
   <ul class="trust" aria-label="Why you can trust Ruko">
     <li>🔒 <strong>Private</strong> &middot; nothing is saved</li>
+    <li>🚫 <strong>No ads</strong> &middot; no tracking</li>
     <li>🆓 <strong>Free</strong> &middot; no sign-up</li>
     <li>☎️ Linked to official <strong>1930</strong> helpline</li>
   </ul>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="blob blob-1" aria-hidden="true"></div>
+    <div class="blob blob-2" aria-hidden="true"></div>
+    <div class="hero-text">
+      <p class="eyebrow">AI scam protection for every family</p>
+      <h2 id="hero-title">Feels wrong? <span class="hl">Check before you pay.</span></h2>
+      <p class="hero-lead">Ruko spots scam calls and messages in seconds and tells you exactly what to do, in plain words.</p>
+      <div class="hero-cta">
+        <button type="button" id="cta-check" class="primary">📩 Check a message</button>
+        <button type="button" id="cta-demo" class="secondary">▶ Watch it stop a scam call</button>
+      </div>
+    </div>
+
+    <svg class="hero-art" viewBox="0 0 340 290" role="img" aria-labelledby="art-title">
+      <title id="art-title">A phone getting a scam call, with Ruko's shield blocking the scam tricks</title>
+      <defs>
+        <linearGradient id="g-shield" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1e3a8a"/>
+        </linearGradient>
+        <linearGradient id="g-screen" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f3f7ff"/><stop offset="1" stop-color="#dbe7ff"/>
+        </linearGradient>
+      </defs>
+      <circle cx="170" cy="148" r="128" fill="#e3ecff"/>
+      <circle class="orbit" cx="170" cy="148" r="140" fill="none" stroke="#bcd0f7" stroke-width="2" stroke-dasharray="4 10"/>
+
+      <g class="float">
+        <rect x="112" y="28" width="116" height="228" rx="22" fill="#0f1f3d"/>
+        <rect x="119" y="38" width="102" height="208" rx="16" fill="url(#g-screen)"/>
+        <rect x="152" y="44" width="36" height="5" rx="2.5" fill="#0f1f3d" opacity=".6"/>
+        <circle class="ringing" cx="170" cy="96" r="24" fill="#c7d4ea"/>
+        <circle cx="170" cy="96" r="24" fill="#c7d4ea"/>
+        <circle cx="170" cy="89" r="8" fill="#7f95ba"/>
+        <path d="M155 111c3-10 27-10 30 0" fill="#7f95ba"/>
+        <text x="170" y="141" text-anchor="middle" class="art-t1">Unknown caller</text>
+        <text x="170" y="157" text-anchor="middle" class="art-t2">"Cyber Crime Police"</text>
+        <text x="170" y="172" text-anchor="middle" class="art-t2">Video call…</text>
+        <g class="decline">
+          <circle cx="146" cy="214" r="15" fill="#c62828"/>
+          <path d="M139 216c4-4 10-4 14 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
+        <circle cx="194" cy="214" r="15" fill="#9fb3d4"/>
+        <path d="M187 212c4 4 10 4 14 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </g>
+
+      <g class="bubble b1">
+        <rect x="6" y="54" width="112" height="34" rx="12" fill="#fff" stroke="#f5c2c2" stroke-width="2"/>
+        <text x="62" y="76" text-anchor="middle" class="art-b">⚠️ Digital arrest</text>
+      </g>
+      <g class="bubble b2">
+        <rect x="236" y="74" width="98" height="34" rx="12" fill="#fff" stroke="#f5c2c2" stroke-width="2"/>
+        <text x="285" y="96" text-anchor="middle" class="art-b">⚠️ Share OTP</text>
+      </g>
+      <g class="bubble b3">
+        <rect x="14" y="152" width="100" height="34" rx="12" fill="#fff" stroke="#f5c2c2" stroke-width="2"/>
+        <text x="64" y="174" text-anchor="middle" class="art-b">⚠️ Keep secret</text>
+      </g>
+
+      <g class="shield-art">
+        <circle class="pulse p1" cx="268" cy="214" r="34" fill="#3b82f6"/>
+        <circle class="pulse p2" cx="268" cy="214" r="34" fill="#3b82f6"/>
+        <path d="M268 176 236 188v20c0 19 13.6 35.4 32 40 18.4-4.6 32-21 32-40v-20l-32-12Z" fill="url(#g-shield)" stroke="#fff" stroke-width="3"/>
+        <path class="tick" d="m254 211 10 10 18-20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </svg>
+  </section>
 
   <nav class="tabs" role="tablist" aria-label="What do you need?">
     <button role="tab" id="tab-check" aria-controls="panel-check" aria-selected="true">📩 Check a message</button>
@@ -63,16 +131,22 @@
         <button type="submit" id="check-btn" class="primary big">Check it</button>
       </form>
 
-      <div class="samples">
-        <span class="muted">Try an example:</span>
-        <button type="button" class="chip" data-sample="arrest">Police video call</button>
-        <button type="button" class="chip" data-sample="kyc">Bank KYC SMS</button>
-        <button type="button" class="chip" data-sample="job">Job offer</button>
-        <button type="button" class="chip" data-sample="relative">Relative in trouble</button>
-        <button type="button" class="chip" data-sample="safe">Real bank OTP</button>
-      </div>
-
       <div id="check-result" aria-live="polite"></div>
+
+      <h2 class="reveal">Scams Ruko knows <span class="muted">(tap a card)</span></h2>
+      <p class="lead reveal">Learn the warning signs, then try a real example.</p>
+      <div id="scam-cards" class="scam-cards"></div>
+      <p class="samples reveal">
+        <span class="muted">Want to see a safe one?</span>
+        <button type="button" class="chip" data-sample="safe">✅ Try a real bank OTP message</button>
+      </p>
+
+      <h2 class="reveal">How Ruko keeps you safe</h2>
+      <ol class="how">
+        <li class="reveal"><span class="how-icon" aria-hidden="true">📋</span><strong>Share it</strong><span>Paste a message, add a screenshot, or let Ruko listen to the call.</span></li>
+        <li class="reveal"><span class="how-icon" aria-hidden="true">🧠</span><strong>AI checks it</strong><span>Gemini AI and safety rules look for known scam tricks used in India.</span></li>
+        <li class="reveal"><span class="how-icon" aria-hidden="true">🛡️</span><strong>You stay safe</strong><span>A clear answer, the reasons, and simple steps. One tap to call family or 1930.</span></li>
+      </ol>
     </section>
 
     <!-- Live call guard -->

@@ -33,9 +33,24 @@ const SAMPLES = {
     "Hi! We are hiring for part-time work from home. Just like YouTube videos and earn Rs 3000 daily. Pay a refundable registration fee of Rs 500 to start. Join on t.me/easyjobs2026",
   relative:
     "Mummy it's me, this is my new number. I had an accident and I'm at the hospital. Please send Rs 50,000 on this UPI right now. Don't tell papa, I'll explain later.",
+  courier:
+    "This is FedEx customer care. Your parcel to Taiwan has been held by Mumbai customs because it contains illegal items and 5 passports. Press 1 to talk to the Narcotics officer now or an arrest warrant will be issued.",
+  website:
+    "Big Diwali sale! iPhone 16 for just Rs 4,999. Only 3 left, offer ends in 10 minutes. Pay by UPI now at http://apple-diwali-offer.shop to confirm your order.",
   safe:
     "123456 is your OTP for login to HDFC Bank NetBanking. Valid for 5 minutes. Never share your OTP with anyone. HDFC Bank will never call you to ask for it.",
 };
+
+const SCAM_CARDS = [
+  { sample: "arrest", icon: "👮", title: "Digital arrest", sign: "A 'police' or 'CBI' video call says you are under arrest and must stay on the call and pay." , fact: "Police never arrest anyone on a call." },
+  { sample: "kyc", icon: "🏦", title: "Bank / KYC", sign: "Your account will be 'blocked' unless you update KYC or share an OTP.", fact: "Banks never ask for your OTP." },
+  { sample: "courier", icon: "📦", title: "Courier parcel", sign: "A parcel in your name has drugs or illegal items and customs is calling.", fact: "Courier companies don't call about crimes." },
+  { sample: "job", icon: "💼", title: "Job or easy money", sign: "Earn daily by liking videos, but first pay a 'refundable' fee.", fact: "Real jobs never charge you." },
+  { sample: "relative", icon: "📱", title: "Relative in trouble", sign: "A family member, new number, sudden emergency, needs money now.", fact: "Call them back on their old number." },
+  { sample: "website", icon: "🛒", title: "Fake shop or link", sign: "Huge discounts, a strange link and a timer pushing you to pay fast.", fact: "Too good to be true usually is." },
+];
+
+const SCAN_STEPS = ["Reading the message", "Looking for pressure tricks", "Checking links and numbers", "Comparing with known scams"];
 
 const DEMO_CALL = [
   "Hello, am I speaking with Mrs. Sharma?",
@@ -148,6 +163,42 @@ function renderResult(container, result) {
   }));
 
   container.replaceChildren(el("article", { className: `result ${result.verdict}` }, [header, body]));
+
+  // Stagger the reasons and steps so they arrive one by one.
+  container.querySelectorAll(".flags li, .steps li").forEach((item, i) => {
+    item.style.animationDelay = `${0.25 + i * 0.12}s`;
+  });
+  countUp(header.querySelector(".score"), result.risk_score);
+}
+
+function countUp(scoreEl, target) {
+  const number = scoreEl.firstChild;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const start = performance.now();
+  const tick = (now) => {
+    const t = Math.min(1, (now - start) / 900);
+    number.textContent = String(Math.round(target * (1 - Math.pow(1 - t, 3))));
+    if (t < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+function renderScanning(container) {
+  const shield = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  shield.setAttribute("viewBox", "0 0 48 54");
+  shield.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("d", "M24 2 3 10v15c0 13 9 24.5 21 27.5C36 49.5 45 38 45 25V10L24 2Z");
+  path.setAttribute("fill", "#1d4ed8");
+  shield.append(path);
+  const sub = el("p", { className: "scan-sub", text: SCAN_STEPS[0] });
+  container.replaceChildren(el("div", { className: "scanning", role: "status" }, [
+    el("div", { className: "scan-shield" }, [shield, el("span", { className: "scan-line" })]),
+    el("div", {}, [el("p", { className: "scan-text dots", text: "Checking for scam tricks" }), sub]),
+  ]));
+  let step = 0;
+  const timer = setInterval(() => { sub.textContent = SCAN_STEPS[++step % SCAN_STEPS.length]; }, 700);
+  return () => clearInterval(timer);
 }
 
 function renderError(container, message) {
@@ -155,6 +206,8 @@ function renderError(container, message) {
 }
 
 /* ---------- Tabs ---------- */
+
+let selectTab = () => {};
 
 function setupTabs() {
   const tabs = [...document.querySelectorAll('[role="tab"]')];
@@ -167,6 +220,7 @@ function setupTabs() {
     }
     tab.focus();
   };
+  selectTab = select;
   tabs.forEach((tab, i) => {
     tab.addEventListener("click", () => select(tab));
     tab.addEventListener("keydown", (e) => {
@@ -228,11 +282,18 @@ function setupCheck() {
     }
     button.disabled = true;
     button.textContent = "Checking…";
+    const stopScan = renderScanning(output);
+    output.scrollIntoView({ behavior: "smooth", block: "center" });
     try {
-      const result = await analyze({ mode: "message", text, image: pendingImage });
+      const [result] = await Promise.all([
+        analyze({ mode: "message", text, image: pendingImage }),
+        new Promise((resolve) => setTimeout(resolve, 1400)),
+      ]);
+      stopScan();
       renderResult(output, result);
       output.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (err) {
+      stopScan();
       renderError(output, err.message);
     } finally {
       button.disabled = false;
@@ -243,6 +304,7 @@ function setupCheck() {
   document.querySelectorAll("[data-sample]").forEach((chip) =>
     chip.addEventListener("click", () => {
       $("message").value = SAMPLES[chip.dataset.sample];
+      $("message").scrollIntoView({ behavior: "smooth", block: "center" });
       form.requestSubmit();
     }));
 }
@@ -386,6 +448,71 @@ function setupCall() {
   });
 }
 
+/* ---------- Scam cards, reveal and hero ---------- */
+
+function renderScamCards() {
+  const grid = $("scam-cards");
+  for (const card of SCAM_CARDS) {
+    const front = el("button", { type: "button", className: "card-face card-front", "aria-expanded": "false" }, [
+      el("span", { className: "card-icon", "aria-hidden": "true", text: card.icon }),
+      el("span", { className: "card-title", text: card.title }),
+      el("span", { className: "card-hint", text: "How to spot it →" }),
+    ]);
+    const tryBtn = el("button", { type: "button", className: "try", "data-sample": card.sample, text: "▶ Try example" });
+    const backBtn = el("button", { type: "button", className: "link flip-back", text: "Back" });
+    const back = el("div", { className: "card-face card-back", "aria-hidden": "true" }, [
+      el("p", { className: "sign", text: "Warning sign" }),
+      el("p", { text: card.sign }),
+      el("p", { text: `✅ ${card.fact}` }),
+      el("div", { className: "row" }, [tryBtn, backBtn]),
+    ]);
+    const wrapper = el("article", { className: "scam-card reveal" }, [el("div", { className: "scam-card-inner" }, [front, back])]);
+    const flip = (open) => {
+      wrapper.classList.toggle("flipped", open);
+      front.setAttribute("aria-expanded", String(open));
+      back.setAttribute("aria-hidden", String(!open));
+      (open ? tryBtn : front).focus({ preventScroll: true });
+    };
+    front.addEventListener("click", () => flip(true));
+    backBtn.addEventListener("click", () => flip(false));
+    tryBtn.addEventListener("click", () => setTimeout(() => flip(false), 400));
+    grid.append(wrapper);
+  }
+}
+
+function setupReveal() {
+  const items = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    items.forEach((item) => item.classList.add("in"));
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in");
+        observer.unobserve(entry.target);
+      }
+    }
+  }, { threshold: 0.15 });
+  items.forEach((item, i) => {
+    if (item.classList.contains("scam-card")) item.style.transitionDelay = `${(i % 3) * 0.08}s`;
+    observer.observe(item);
+  });
+}
+
+function setupHero() {
+  $("cta-check").addEventListener("click", () => {
+    selectTab($("tab-check"));
+    $("message").scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(() => $("message").focus({ preventScroll: true }), 450);
+  });
+  $("cta-demo").addEventListener("click", () => {
+    selectTab($("tab-call"));
+    $("panel-call").scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!call.demoTimer) setTimeout(() => $("demo-btn").click(), 500);
+  });
+}
+
 /* ---------- Trusted contact ---------- */
 
 function setupContact() {
@@ -416,8 +543,11 @@ async function showStatus() {
   }
 }
 
+renderScamCards();
 setupTabs();
+setupHero();
 setupCheck();
 setupCall();
 setupContact();
+setupReveal();
 showStatus();
