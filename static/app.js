@@ -107,8 +107,12 @@ async function analyze(payload) {
         console.warn("Ruko: AI unavailable, using offline rules.", err);
       }
     }
+    if (payload.image && !ai && !payload.text) {
+      // Never say "looks safe" about a picture nobody could read.
+      throw new Error("Ruko needs the internet to read screenshots. Please type or paste the words from the message instead.");
+    }
     const result = window.RukoRules.merge(ai, offline);
-    if (payload.image && !ai) result.note = "Screenshots need the AI, which is offline. Please paste the text instead.";
+    if (payload.image && !ai) result.note = "Screenshots need the AI, which is offline. Only the text was checked.";
     return result;
   }
   const response = await fetch("/api/analyze", {
@@ -298,6 +302,7 @@ function setupCheck() {
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (button.disabled) return; // a check is already running
     const text = $("message").value.trim();
     if (!text && !pendingImage) {
       renderError(output, "Paste a message or add a screenshot first.");

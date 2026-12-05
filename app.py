@@ -164,9 +164,12 @@ def analyze(text: str, image: dict | None, mode: str) -> dict:
             ai = ask_gemini(text, image, mode)
         except AnalysisError as exc:
             print(f"[ruko] AI unavailable, using offline rules: {exc}", flush=True)
+    if image and ai is None and not text:
+        # Never say "looks safe" about a picture nobody could read.
+        raise AnalysisError("Ruko needs the internet to read screenshots. Please type or paste the words from the message instead.")
     result = merge(ai, rules)
     if image and ai is None:
-        result["note"] = "Screenshots need the AI, which is offline. Please paste the text instead."
+        result["note"] = "Screenshots need the AI, which is offline. Only the text was checked."
     return result
 
 
@@ -242,7 +245,10 @@ class Handler(SimpleHTTPRequestHandler):
         if not text and not image:
             return self._json(400, {"error": "Paste a message or add a screenshot first."})
 
-        return self._json(200, analyze(text, image, mode))
+        try:
+            return self._json(200, analyze(text, image, mode))
+        except AnalysisError as exc:
+            return self._json(503, {"error": str(exc)})
 
     def _json(self, status: int, body: dict):
         encoded = json.dumps(body).encode()
