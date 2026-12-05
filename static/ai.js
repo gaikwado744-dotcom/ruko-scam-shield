@@ -48,7 +48,7 @@ if (configured()) {
     },
   });
   const model = getGenerativeModel(ai, {
-    model: settings.model || "gemini-3.8-flash",
+    model: settings.model || "gemini-3.5-flash",
     systemInstruction: D.systemPrompt,
     generationConfig: { temperature: 0.2, responseMimeType: "application/json", responseSchema },
   });

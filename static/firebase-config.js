@@ -3,7 +3,7 @@
    to be shipped to the browser. Set apiKey to "REPLACE_ME" to use the Python
    server (/api/analyze) instead. */
 window.RUKO_FIREBASE = {
-  model: "gemini-3.8-flash",
+  model: "gemini-3.5-flash",
   config: {
     apiKey: "AIzaSyBT7E6_Ji8rsxlp7-Gv-huveaFg3X7ec7g",
     authDomain: "ruko-scam-shield-57a13.firebaseapp.com",

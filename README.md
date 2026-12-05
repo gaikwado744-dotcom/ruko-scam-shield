@@ -38,7 +38,7 @@ Ruko works **in the moment**, while the pressure is on.
 
 ## How the AI works
 
-Ruko uses **Gemini** (default `gemini-3.8-flash`) through the Gemini API, plus a rule-based safety net.
+Ruko uses **Gemini** (default `gemini-3.5-flash`) through the Gemini API, plus a rule-based safety net.
 
 ```
 message / screenshot / live transcript
