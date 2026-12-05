@@ -14,14 +14,24 @@
 
   <header class="top">
     <div class="brand">
-      <span class="logo" aria-hidden="true">✋</span>
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 3 6 10v12c0 11.2 7.7 20.6 18 23 10.3-2.4 18-11.8 18-23V10L24 3Z" fill="#fff"/>
+        <path d="M24 7.3 10 12.8v9.4c0 9 6 16.7 14 18.8 8-2.1 14-9.8 14-18.8v-9.4L24 7.3Z" fill="#1d4ed8"/>
+        <path d="m17 24.5 5 5 10-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
       <div>
         <h1>Ruko</h1>
-        <p class="tagline">Stop. Check. Then act.</p>
+        <p class="tagline">Your scam shield</p>
       </div>
     </div>
     <span id="status" class="status" role="status">Checking…</span>
   </header>
+
+  <ul class="trust" aria-label="Why you can trust Ruko">
+    <li>🔒 <strong>Private</strong> &middot; nothing is saved</li>
+    <li>🆓 <strong>Free</strong> &middot; no sign-up</li>
+    <li>☎️ Linked to official <strong>1930</strong> helpline</li>
+  </ul>
 
   <nav class="tabs" role="tablist" aria-label="What do you need?">
     <button role="tab" id="tab-check" aria-controls="panel-check" aria-selected="true">📩 Check a message</button>
@@ -91,7 +101,7 @@
     <section id="panel-help" role="tabpanel" aria-labelledby="tab-help" hidden>
       <h2>Your trusted person</h2>
       <p class="lead">Ruko shows a big button to call them when something looks wrong. Saved only on this phone.</p>
-      <form id="contact-form" class="contact">
+      <form id="contact-form" class="contact card">
         <label>Name <input id="contact-name" autocomplete="off" maxlength="40" placeholder="e.g. Rahul (son)"></label>
         <label>Phone <input id="contact-phone" type="tel" inputmode="tel" maxlength="16" placeholder="e.g. 98xxxxxx10"></label>
         <button type="submit" class="primary">Save</button>
@@ -99,7 +109,7 @@
       </form>
 
       <h2>Golden rules</h2>
-      <ul class="rules">
+      <ul class="rules card">
         <li><strong>Police never arrest anyone on a video call.</strong> "Digital arrest" is always a scam.</li>
         <li><strong>Never share an OTP, PIN or CVV.</strong> Not with the bank, police or family on the phone.</li>
         <li><strong>You never need a PIN or QR scan to receive money.</strong></li>
@@ -129,7 +139,8 @@
   </div>
 
   <footer class="foot">
-    <p>Ruko does not save your messages or calls. Each check is analysed and discarded.</p>
+    <p>🔒 Ruko does not save your messages or calls. Each check is analysed and discarded.</p>
+    <p>In danger or lost money? Call <a class="link" href="tel:1930">1930</a> right away. The first hour matters most.</p>
   </footer>
 
   <script src="app.js"></script>
