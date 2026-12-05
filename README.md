@@ -6,6 +6,8 @@ the moment a scammer is building trust and creating panic, and helps the person 
 money or data is lost.
 
 > Built for **PromptWars × Quad Bengaluru: Fraud Shield**, focusing on stage 02, *the hook*.
+>
+> **Live demo: https://ruko-scam-shield-57a13.web.app**
 
 ## The problem
 
